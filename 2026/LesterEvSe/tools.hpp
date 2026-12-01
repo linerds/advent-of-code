@@ -1,0 +1,9 @@
+#pragma once
+
+#include <string>
+#include <vector>
+
+void print_vec(const std::vector<int> &vec);
+bool is_int(const std::string &str);
+
+int first_day();
