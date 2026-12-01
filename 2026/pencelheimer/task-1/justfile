@@ -1,0 +1,9 @@
+# should be 186276
+test:
+  tl run ./main.tl ./test-input most
+
+run-1:
+  tl run ./main.tl input most
+
+run-2:
+  tl run ./main.tl input least
