@@ -3,6 +3,6 @@
 #include "tools.hpp"
 
 int main() {
-    std::cout << first_day() << std::endl;
+    std::cout << second(false) << std::endl;
 	return 0;
 }

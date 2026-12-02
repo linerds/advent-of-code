@@ -8,7 +8,7 @@
 
 #include "tools.hpp"
 
-int first_day() {
+int first() {
 	std::ifstream inf("input", std::ios_base::in);
 
 	if (!inf) {

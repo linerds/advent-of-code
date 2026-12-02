@@ -6,4 +6,5 @@
 void print_vec(const std::vector<int> &vec);
 bool is_int(const std::string &str);
 
-int first_day();
+int first();
+int second(bool first_part);
