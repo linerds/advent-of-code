@@ -10,12 +10,12 @@ const Color = enum(i8) {
 
     pub fn fromLetter(l: u8) !Color {
         return switch (l) {
-            'r' => Color.red,
-            'o' => Color.orange,
-            'y' => Color.yellow,
-            'g' => Color.green,
-            'b' => Color.blue,
-            'v' => Color.violet,
+            'r' => .red,
+            'o' => .orange,
+            'y' => .yellow,
+            'g' => .green,
+            'b' => .blue,
+            'v' => .violet,
             else => error.InvalidColor,
         };
     }
@@ -30,7 +30,7 @@ pub fn main(init: std.process.Init) !void {
     task2(colors);
 }
 
-fn sortByMaxDistance(_: void, c1: Color, c2: Color) bool {
+fn isPointFurthest(_: void, c1: Color, c2: Color) bool {
     if (c1 == .red) {
         return true;
     }
@@ -38,34 +38,34 @@ fn sortByMaxDistance(_: void, c1: Color, c2: Color) bool {
     return std.sort.desc(i8)({}, @backingInt(c1), @backingInt(c2));
 }
 
-fn task2(colors: std.ArrayList(Color)) void {
+fn calculateTravelDistance(colors: std.ArrayList(Color)) i32 {
     var travel_distance: i32 = 0;
     var current_position: Color = .red;
 
-    std.sort.pdq(Color, colors.items, {}, sortByMaxDistance);
-    // std.debug.print("{any}\n", .{colors.items});
     for (colors.items) |col| {
-        const distance = calculateDistance(col, current_position);
+        const distance = calculateDistanceBetweenPoints(col, current_position);
         travel_distance += distance;
         current_position = col;
     }
+}
+
+fn task2(colors: std.ArrayList(Color)) void {
+    // sort. first - reds, as we start from red = the farthest point can only be red.
+    // then, in reverse order (farthest first). and do the same walk as in task 1.
+    std.sort.pdq(Color, colors.items, {}, isPointFurthest);
+
+    const travel_distance = calculateTravelDistance(colors);
 
     std.debug.print("total travel distance (rearranged): {d}\n", .{travel_distance});
 }
 
 fn task1(colors: std.ArrayList(Color)) void {
-    var travel_distance: i32 = 0;
-    var current_position: Color = .red;
-    for (colors.items) |col| {
-        const distance = calculateDistance(col, current_position);
-        travel_distance += distance;
-        current_position = col;
-    }
+    const travel_distance = calculateTravelDistance(colors);
 
     std.debug.print("total travel distance: {d}\n", .{travel_distance});
 }
 
-fn calculateDistance(c1: Color, c2: Color) i8 {
+fn calculateDistanceBetweenPoints(c1: Color, c2: Color) i8 {
     var distance: i8 = @backingInt(c1) - @backingInt(c2);
     if (distance <= 0) {
         distance += 6;
