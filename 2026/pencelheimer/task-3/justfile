@@ -1,0 +1,17 @@
+run-1:
+    #!/bin/bash
+    rustc --edition 2024 main.rs && ./main input
+
+test := '''
+    #####
+    #####
+    #####
+    #####
+    #####
+'''
+
+test:
+    rustc --edition 2024 main.rs && ./main <(echo {{quote(test)}}) # should be 30
+
+clean:
+    rm main
