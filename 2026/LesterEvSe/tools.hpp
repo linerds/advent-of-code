@@ -8,3 +8,4 @@ bool is_int(const std::string &str);
 
 int first();
 int second(bool first_part);
+int third();

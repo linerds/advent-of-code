@@ -3,6 +3,7 @@
 #include "tools.hpp"
 
 int main() {
-    std::cout << second(false) << std::endl;
+    std::cout << third() << std::endl;
+    //std::cout << second(false) << std::endl;
 	return 0;
 }
