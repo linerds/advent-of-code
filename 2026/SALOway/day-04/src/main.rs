@@ -9,11 +9,14 @@ fn main() -> Result<(), Box<dyn Error>> {
     let path = "input.txt";
     let input = read_lines(path);
 
-    // let input = vec![String::from("r?o")];
+    let mut merged_input = vec![];
 
-    let total = find_total(&input)?;
+    for line in input.iter() {
+        merged_input.extend(line.chars());
+    }
+    let minimal_block_size = find_minimal_block_size(&merged_input)?;
 
-    println!("Total instructions: {total}");
+    println!("Total instructions: {minimal_block_size}");
 
     Ok(())
 }
