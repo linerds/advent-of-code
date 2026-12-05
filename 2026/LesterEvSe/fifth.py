@@ -1,3 +1,4 @@
+# Preparation Stage
 def add(a: str):
     a = int(a)
 
@@ -27,18 +28,21 @@ def div(a: str):
 
 def convert(pattern: str):
     new = pattern.split('->')
-    fr = new[0]
-    to = new[1]
+
+    # Get rid of newlines. I wonder when I have [1->9]
+    # "to" was "9\n" instead of the "9", so I just remove them.
+    fr = ''.join(new[0].splitlines())
+    to = ''.join(new[1].splitlines())
 
     def temp(curr: int):
         curr = str(curr)
         res = ""
         
-        for i in range(len(curr)):
-            if curr[i] == fr:
+        for ch in curr:
+            if ch == fr:
                 res += to
             else:
-                res += curr[i]
+                res += ch
 
         return int(res)
 
@@ -62,13 +66,13 @@ def bksp(num: int):
     return int(num / 10)
 
 
-LEN = 3
+# Calculations
 RES = 0
 
 def calc_all(converts, memo, num, ind):
     global RES
 
-    if ind >= LEN:
+    if ind >= 3:
         return
 
     for fn in converts:
@@ -82,6 +86,40 @@ def calc_all(converts, memo, num, ind):
 
         memo.add((new_num, ind))
         calc_all(converts, memo, new_num, ind+1)
+
+
+def calc_all_2(converts, memo, num, ind):
+    global RES
+
+    for fn in converts:
+        new_num = fn(num)
+        if new_num >= 10_000 or new_num in memo:
+            continue
+
+        memo.add(new_num)
+        RES += new_num
+
+        calc_all_2(converts, memo, new_num, ind+1)
+
+
+def solve(second):
+    global RES
+
+    memo = set()
+    memo.add(0)
+
+    if not second:
+        memo.add((0, 0))
+        calc_all(converts, memo, 0, 0)
+
+    else:
+        import sys
+
+        # For tricky second part :)
+        sys.setrecursionlimit(100_000)
+        calc_all_2(converts, memo, 0, 0)
+
+    return RES
 
 
 if __name__ == "__main__":
@@ -103,9 +141,4 @@ if __name__ == "__main__":
         else:
             converts.append(add(elem))
 
-    memo = set()
-    memo.add(0)
-    memo.add((0, 0))
-    
-    calc_all(converts, memo, 0, 0)
-    print(RES)
+    print(solve(True))
