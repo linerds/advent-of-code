@@ -1,5 +1,4 @@
 run-1:
-    #!/bin/bash
     rustc --edition 2024 main.rs && ./main input
 
 test := '''

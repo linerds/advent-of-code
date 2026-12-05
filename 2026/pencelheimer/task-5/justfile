@@ -1,0 +1,8 @@
+run-1:
+    cargo run <(echo "[*9] [bksp] [1->9] [9] [0->6] [*8] [2] [/3] [oct]")
+
+test:
+    cargo run <(echo "[9] [*9] [/2] [1->9] [oct] [bksp]") # should be 4268
+
+clean:
+    rm main
