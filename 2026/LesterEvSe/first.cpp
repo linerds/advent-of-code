@@ -22,7 +22,7 @@ int first() {
     unordered_map<int, int> umap;
 
     while (iss) {
-        std::string input;
+        string input;
         iss >> input;
 
         if (is_int(input)) {
