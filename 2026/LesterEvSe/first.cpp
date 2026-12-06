@@ -14,7 +14,7 @@ int first() {
 	ifstream iss("inputs/input");
 
 	if (!iss) {
-        std::cerr << "Unknown file" << std::endl;
+        cerr << "Unknown file" << endl;
         exit(1);
 	}
 
